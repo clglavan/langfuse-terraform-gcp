@@ -123,7 +123,7 @@ variable "create_dns_zone" {
   type        = bool
   default     = true
 }
-  
+
 variable "ssl_certificate_name" {
   description = "Name of an existing SSL certificate to use. If not provided, a managed certificate will be created."
   type        = string
@@ -147,4 +147,10 @@ variable "provision_static_ip" {
   description = "Whether to provision a static global IP for the Ingress. Set to true if you need a stable IP for DNS configuration before deployment."
   type        = bool
   default     = false
+}
+
+variable "create_ingress" {
+  description = "Whether to create a GCE Ingress resource (and the associated FrontendConfig for HTTPS redirect). Set to false when you manage ingress externally, e.g. via Gateway API, to avoid provisioning an unnecessary GCP L7 load balancer."
+  type        = bool
+  default     = true
 }

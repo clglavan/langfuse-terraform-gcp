@@ -20,8 +20,11 @@ resource "google_compute_ssl_certificate" "custom" {
   }
 }
 
-# Frontend config for HTTPs redirect
+# Frontend config for HTTPs redirect — only needed when using GCE Ingress.
+# Skipped when var.create_ingress = false (e.g. when using Gateway API instead).
 resource "kubernetes_manifest" "https_redirect" {
+  count = var.create_ingress ? 1 : 0
+
   manifest = {
     "apiVersion" = "networking.gke.io/v1beta1"
     "kind"       = "FrontendConfig"

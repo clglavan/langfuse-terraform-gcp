@@ -1,5 +1,5 @@
 locals {
-  langfuse_values   = <<EOT
+  langfuse_values      = <<EOT
 langfuse:
   salt:
     secretKeyRef:
@@ -81,7 +81,7 @@ s3:
   mediaUpload:
     prefix: "media/"
 EOT
-  ingress_values    = <<EOT
+  _ingress_helm_values = <<EOT
 langfuse:
   ingress:
     enabled: true
@@ -101,7 +101,8 @@ langfuse:
   securityContext:
     allowPrivilegeEscalation: false
 EOT
-  encryption_values = !var.use_encryption_key ? "" : <<EOT
+  ingress_values       = var.create_ingress ? local._ingress_helm_values : ""
+  encryption_values    = !var.use_encryption_key ? "" : <<EOT
 langfuse:
   encryptionKey:
     secretKeyRef:
